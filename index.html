@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070809">
+  <meta name="description" content="Ricochet is competitive zero-gravity dodgeball. Defy gravity. Dominate the arena.">
+  <title>RICOCHET — Defy Gravity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Ricochet home"><span class="brand-mark"><i></i><i></i><i></i></span><span>RICOCHET</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="#gameplay">Gameplay</a><a href="#movement">Movement</a><a href="#arena">The arena</a><a href="#community">Community</a>
+      <a class="nav-cta" href="#community">Join the community <span>↗</span></a>
+    </nav>
+  </header>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <nav class="journey-rail" aria-label="Page chapters">
+    <span class="journey-caption">THE MATCH / <b>01</b></span>
+    <a class="journey-step active" href="#gameplay" aria-label="Chapter 1: The game" aria-current="location"><span>01</span><i></i></a>
+    <a class="journey-step" href="#movement" aria-label="Chapter 2: Movement"><span>02</span><i></i></a>
+    <a class="journey-step" href="#arena" aria-label="Chapter 3: The arena"><span>03</span><i></i></a>
+    <a class="journey-step" href="#community" aria-label="Chapter 4: Community"><span>04</span><i></i></a>
+    <span class="journey-end">SCROLL TO PLAY</span>
+  </nav>
+
+  <main>
+    <section class="hero story-scene is-active" aria-labelledby="hero-title" data-chapter="00">
+      <div class="hero-world" aria-hidden="true">
+        <svg class="arena-blueprint" viewBox="0 0 1500 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#18212a"/><stop offset=".58" stop-color="#0e1218"/><stop offset="1" stop-color="#08090b"/></linearGradient>
+            <linearGradient id="floor" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#5cbcff" stop-opacity=".12"/><stop offset=".55" stop-color="#182734" stop-opacity=".64"/><stop offset="1" stop-color="#ff9452" stop-opacity=".13"/></linearGradient>
+            <radialGradient id="arena-light"><stop stop-color="#4c9fc9" stop-opacity=".35"/><stop offset="1" stop-color="#101820" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M255 0h990l215 250v285l-205 96H245L40 535V250Z" fill="url(#wall)" stroke="#829bab" stroke-opacity=".09" stroke-width="2"/>
+          <g fill="none" stroke="#a1b7c4" stroke-opacity=".11" stroke-width="2"><path d="M255 0 40 250v285l205 96m1000-631 215 250v285l-205 96"/><path d="M430 0 248 239v283l182 111m640-633 182 239v283l-182 111M600 0 455 229v300l145 104m300-633 145 229v300L900 633"/></g>
+          <ellipse cx="770" cy="580" rx="700" ry="340" fill="url(#arena-light)"/>
+          <path d="M40 535 750 382l710 153v365H40Z" fill="url(#floor)" stroke="#6aa4c3" stroke-opacity=".22" stroke-width="2"/>
+          <g fill="none" stroke="#78c8f0" stroke-opacity=".2" stroke-width="2"><path d="m40 635 710-153 710 153M40 755l710-153 710 153M160 900l590-298 590 298"/><path d="M165 508v392m170-429v355m180-394v367m470-367v367m180-330v355m170-316v392" stroke-opacity=".1"/></g>
+          <ellipse cx="770" cy="590" rx="390" ry="112" transform="rotate(-7 770 590)" fill="none" stroke="#64c5f5" stroke-opacity=".43" stroke-width="3"/>
+          <ellipse cx="770" cy="590" rx="274" ry="76" transform="rotate(-7 770 590)" fill="none" stroke="#ff9b60" stroke-opacity=".34" stroke-width="2"/>
+          <g fill="#d5efff" opacity=".58"><circle cx="300" cy="330" r="2"/><circle cx="1205" cy="310" r="2"/><circle cx="1015" cy="260" r="3"/><circle cx="270" cy="590" r="2"/><circle cx="1360" cy="620" r="3"/></g>
+        </svg>
+        <span class="arena-beacon beacon-blue"></span><span class="arena-beacon beacon-orange"></span>
+        <div class="hero-players">
+          <img class="hero-player player-blue" src="assets/player-blue-site-grain.webp" alt="" fetchpriority="high" decoding="async">
+          <img class="hero-player player-orange" src="assets/player-orange-site-grain.webp" alt="" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> ZERO-G SPORT <i>·</i> IN DEVELOPMENT</p>
+        <h1 id="hero-title">RICOCHET<span>.</span></h1>
+        <p class="hero-tagline">DEFY GRAVITY.<br><strong>DOMINATE THE ARENA.</strong></p>
+        <p class="hero-description">Competitive dodgeball, turned loose in three dimensions. Every wall is a launch point. Every direction is in play.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#gameplay"><span class="play-icon">▶</span> Explore gameplay <span class="button-arrow">↗</span></a>
+          <a class="button button-ghost" href="#community">Join the community <span class="button-arrow">↗</span></a>
+        </div>
+        <div class="hero-meta"><span class="meta-dot"></span> BUILT FOR META QUEST <i></i> QUEST 2 / 3 / 3S</div>
+      </div>
+      <div class="hero-readout" aria-hidden="true"><span>ARENA SIMULATION</span><b><i></i> LIVE</b><small>360° / THREE AXES</small></div>
+      <div class="hero-footer"><span>01 <i></i> A NEW ANGLE ON DODGEBALL</span><a href="#gameplay">SCROLL TO ENTER <b>↓</b></a></div>
+    </section>
+
+    <div class="ticker" aria-label="Game features"><div class="ticker-track"><span>ZERO GRAVITY</span><b>✳</b><span>MOMENTUM MOVEMENT</span><b>✳</b><span>DODGEBALL COMBAT</span><b>✳</b><span>TEAM COMPETITION</span><b>✳</b><span>ZERO GRAVITY</span><b>✳</b><span>MOMENTUM MOVEMENT</span><b>✳</b></div></div>
+
+    <section class="section gameplay story-scene" id="gameplay" aria-labelledby="gameplay-title" data-chapter="01">
+      <div class="section-index"><span>01</span><i></i> THE GAME</div>
+      <div class="section-intro">
+        <h2 id="gameplay-title">DODGEBALL<br><em>WITHOUT DOWN.</em></h2>
+        <div class="intro-copy"><p class="lede">Forget the floor. Ricochet takes competitive dodgeball into a fully three-dimensional arena where every direction is an opportunity.</p><p>Push off, build momentum, read the play and send the ball flying. Work together to outscore the opposing team before the clock runs out.</p></div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-top"><span>01 / MOVEMENT</span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M6 53 33 42 46 21 64 34 91 12M63 15l2 19-19-2"/><circle cx="33" cy="42" r="4"/><circle cx="64" cy="34" r="4"/></svg></div><h3>OWN YOUR MOMENTUM</h3><p>Grab surfaces, push away and fly through the arena. Control your movement in every direction.</p><span class="card-arrow">↗</span></article>
+        <article class="feature-card"><div class="feature-top"><span>02 / THE THROW</span><svg viewBox="0 0 100 70" aria-hidden="true"><circle cx="51" cy="35" r="10"/><circle cx="51" cy="35" r="23"/><circle cx="51" cy="35" r="36"/><path d="M7 35h17m52 0h17"/></svg></div><h3>MAKE EVERY THROW COUNT</h3><p>Catch, throw and redirect dodgeballs. Precision and timing can turn a match around.</p><span class="card-arrow">↗</span></article>
+        <article class="feature-card"><div class="feature-top"><span>03 / TEAM PLAY</span><svg viewBox="0 0 100 70" aria-hidden="true"><circle cx="30" cy="22" r="9"/><circle cx="70" cy="22" r="9"/><path d="M13 57c1-15 7-22 17-22s16 7 17 22m6 0c1-15 7-22 17-22s16 7 17 22M40 46h20"/></svg></div><h3>PLAY AS A TEAM</h3><p>Coordinate your attacks, protect your teammates and earn eliminations to take the win.</p><span class="card-arrow">↗</span></article>
+      </div>
+    </section>
+
+    <section class="movement story-scene" id="movement" aria-labelledby="movement-title" data-chapter="02">
+      <div class="movement-copy">
+        <div class="section-index"><span>02</span><i></i> MOVEMENT SYSTEM</div>
+        <h2 id="movement-title">POWER<br>IN YOUR<br><em>HANDS.</em></h2>
+        <p>Arm-mounted thrusters give you another way to control your flight. Aim your arm, engage the boost and turn a split-second decision into a decisive move.</p>
+        <ol class="movement-specs"><li><span>01</span> Independent left and right thrusters</li><li><span>02</span> Grip to engage each arm</li><li><span>03</span> Manage energy and recharge between boosts</li></ol>
+      </div>
+      <div class="boost-lab" data-boost="ready">
+        <div class="lab-grid" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="lab-topline"><span>FLIGHT CONTROL / 01</span><span class="lab-status"><i></i><b id="boost-status" aria-live="polite">SYSTEM READY</b></span></div>
+        <img src="assets/player-blue-site-grain.webp" alt="" class="lab-player" loading="lazy" decoding="async">
+        <div class="boost-vector" aria-hidden="true">↗</div>
+        <button class="boost-button" type="button" aria-pressed="false"><span class="boost-icon">↑</span><span><b>BOOST PREVIEW</b><small>CLICK TO ENGAGE</small></span><span class="boost-key">A</span></button>
+        <div class="lab-meter"><div><span>LEFT THRUSTER</span><b id="left-energy">76%</b></div><i><span id="left-meter" style="width:76%"></span></i><div><span>RIGHT THRUSTER</span><b class="orange-text" id="right-energy">42%</b></div><i class="meter-orange"><span id="right-meter" style="width:42%"></span></i></div>
+        <div class="lab-caption">PUSH OFF. FIND YOUR LINE. GO.</div>
+      </div>
+    </section>
+
+    <section class="arena-section story-scene" id="arena" aria-labelledby="arena-title" data-chapter="03">
+      <div class="section-index"><span>03</span><i></i> THE BATTLEGROUND</div>
+      <div class="arena-heading"><h2 id="arena-title">WELCOME TO<br><em>THE CORE.</em></h2><p>A purpose-built zero-gravity arena. Vertical routes, floating cover and open sightlines make every match different.</p></div>
+      <div class="arena-layout">
+        <div class="arena-map" id="arena-panel" role="tabpanel" aria-labelledby="arena-tab-routes" tabindex="0" data-view="routes">
+          <svg viewBox="0 0 960 520" role="img" aria-label="Top-down concept map of the Core arena">
+            <defs><pattern id="map-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#a6c6d9" stroke-opacity=".1" stroke-width="1"/></pattern></defs>
+            <rect width="960" height="520" fill="url(#map-grid)"/>
+            <path class="map-outer" d="M195 55h570l140 110v190L765 465H195L55 355V165Z"/>
+            <path class="map-inner" d="M295 115h370l78 62v126l-78 62H295l-78-62V177Z"/>
+            <path class="route route-a" d="M195 260h570M480 55v410M195 120l570 280M765 120 195 400"/>
+            <path class="route route-b" d="M55 260h162m526 0h162M480 55v60m0 310v40"/>
+            <rect class="cover cover-a" x="422" y="193" width="116" height="42" rx="4"/><rect class="cover cover-b" x="422" y="285" width="116" height="42" rx="4"/>
+            <circle class="spawn spawn-blue" cx="138" cy="260" r="21"/><circle class="spawn spawn-orange" cx="822" cy="260" r="21"/>
+            <circle class="map-core" cx="480" cy="260" r="8"/>
+            <g class="map-dots"><circle cx="260" cy="95" r="3"/><circle cx="700" cy="425" r="3"/><circle cx="700" cy="95" r="3"/><circle cx="260" cy="425" r="3"/></g>
+          </svg>
+          <span class="map-label label-north">NORTH RING</span><span class="map-label label-center">CORE / 001</span><span class="map-label label-south">LOWER ROUTE</span>
+          <div class="map-coordinates">FIELD 03 <i></i> 360°</div>
+        </div>
+        <div class="arena-controls">
+          <span class="control-label">EXPLORE THE FIELD</span>
+          <div class="arena-tabs" role="tablist" aria-label="Arena features">
+            <button id="arena-tab-routes" class="arena-tab active" type="button" role="tab" aria-controls="arena-panel" aria-selected="true" tabindex="0" data-view="routes"><span>01</span> VERTICAL ROUTES</button>
+            <button id="arena-tab-cover" class="arena-tab" type="button" role="tab" aria-controls="arena-panel" aria-selected="false" tabindex="-1" data-view="cover"><span>02</span> FLOATING COVER</button>
+            <button id="arena-tab-sightlines" class="arena-tab" type="button" role="tab" aria-controls="arena-panel" aria-selected="false" tabindex="-1" data-view="sightlines"><span>03</span> OPEN SIGHTLINES</button>
+          </div>
+          <p class="arena-detail" aria-live="polite">Three-dimensional lanes turn every approach into a choice. Break away, climb high or cut straight through the centre.</p>
+          <div class="arena-key"><span><i class="key-blue"></i> BLUE SPAWN</span><span><i class="key-orange"></i> ORANGE SPAWN</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="community story-scene" id="community" aria-labelledby="community-title" data-chapter="04">
+      <div class="community-art" aria-hidden="true"><img src="assets/player-orange-site-grain.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="section-index"><span>04</span><i></i> FIND YOUR TEAM</div>
+      <div class="community-content"><p class="community-pretitle">THE NEXT MATCH STARTS HERE</p><h2 id="community-title">BRING<br>YOUR <em>PEOPLE.</em></h2><p>Follow development, get updates and be part of the Ricochet community.</p><a class="button button-primary" href="https://discord.com/" target="_blank" rel="noreferrer">JOIN THE COMMUNITY <span class="button-arrow">↗</span></a><span class="community-note">COMMUNITY INVITE / UPDATES COMING SOON</span></div>
+        <div class="community-stamp" aria-hidden="true">RICOCHET<br><b>TEAM UP / 04</b></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>RICOCHET</span></a><span class="footer-status"><i></i> IN DEVELOPMENT</span><div class="footer-links"><a href="#gameplay">Gameplay</a><a href="#arena">The arena</a><a href="#community">Community</a><a href="mailto:hello@ricochetvr.com">Contact</a></div><small>© 2026 RICOCHET. ALL RIGHTS RESERVED. <span>BUILT FOR META QUEST</span></small></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
