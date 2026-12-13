@@ -70,7 +70,7 @@
       <div class="hero-footer"><span>01 <i></i> A NEW ANGLE ON DODGEBALL</span><a href="#gameplay">SCROLL TO ENTER <b>↓</b></a></div>
     </section>
 
-    <div class="ticker" aria-label="Game features"><div class="ticker-track"><span>ZERO GRAVITY</span><b>✳</b><span>MOMENTUM MOVEMENT</span><b>✳</b><span>DODGEBALL COMBAT</span><b>✳</b><span>TEAM COMPETITION</span><b>✳</b><span>ZERO GRAVITY</span><b>✳</b><span>MOMENTUM MOVEMENT</span><b>✳</b></div></div>
+    <div class="ticker" aria-label="How a match unfolds"><div class="ticker-track"><span>01 / FIND YOUR LINE</span><i></i><span>02 / TAKE THE ANGLE</span><i></i><span>03 / MAKE THE PLAY</span><i></i><span>04 / RESET TOGETHER</span></div></div>
 
     <section class="section gameplay story-scene" id="gameplay" aria-labelledby="gameplay-title" data-chapter="01">
       <div class="section-index"><span>01</span><i></i> THE GAME</div>
@@ -78,10 +78,30 @@
         <h2 id="gameplay-title">DODGEBALL<br><em>WITHOUT DOWN.</em></h2>
         <div class="intro-copy"><p class="lede">Forget the floor. Ricochet takes competitive dodgeball into a fully three-dimensional arena where every direction is an opportunity.</p><p>Push off, build momentum, read the play and send the ball flying. Work together to outscore the opposing team before the clock runs out.</p></div>
       </div>
-      <div class="feature-grid">
-        <article class="feature-card"><div class="feature-top"><span>01 / MOVEMENT</span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M6 53 33 42 46 21 64 34 91 12M63 15l2 19-19-2"/><circle cx="33" cy="42" r="4"/><circle cx="64" cy="34" r="4"/></svg></div><h3>OWN YOUR MOMENTUM</h3><p>Grab surfaces, push away and fly through the arena. Control your movement in every direction.</p><span class="card-arrow">↗</span></article>
-        <article class="feature-card"><div class="feature-top"><span>02 / THE THROW</span><svg viewBox="0 0 100 70" aria-hidden="true"><circle cx="51" cy="35" r="10"/><circle cx="51" cy="35" r="23"/><circle cx="51" cy="35" r="36"/><path d="M7 35h17m52 0h17"/></svg></div><h3>MAKE EVERY THROW COUNT</h3><p>Catch, throw and redirect dodgeballs. Precision and timing can turn a match around.</p><span class="card-arrow">↗</span></article>
-        <article class="feature-card"><div class="feature-top"><span>03 / TEAM PLAY</span><svg viewBox="0 0 100 70" aria-hidden="true"><circle cx="30" cy="22" r="9"/><circle cx="70" cy="22" r="9"/><path d="M13 57c1-15 7-22 17-22s16 7 17 22m6 0c1-15 7-22 17-22s16 7 17 22M40 46h20"/></svg></div><h3>PLAY AS A TEAM</h3><p>Coordinate your attacks, protect your teammates and earn eliminations to take the win.</p><span class="card-arrow">↗</span></article>
+      <div class="gameplay-run" data-play="line">
+        <div class="gameplay-stage" aria-label="Illustrated Ricochet match sequence">
+          <svg class="gameplay-court" viewBox="0 0 900 600" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <path class="court-wall" d="M140 20h620l110 125v230l-110 70H140L30 375V145Z"/>
+            <path class="court-floor" d="M30 375 450 275l420 100v225H30Z"/>
+            <path class="court-line" d="m30 442 420-100 420 100M30 510l420-100 420 100M165 600l285-190 285 190M450 275v325"/>
+            <ellipse class="court-ring" cx="450" cy="432" rx="220" ry="73"/>
+          </svg>
+          <div class="match-hud"><span><i></i> MATCH FLOW</span><span id="play-phase">PHASE 01 / 03</span></div>
+          <img class="gameplay-player gameplay-player-blue" src="assets/player-blue-site-grain.webp" alt="" loading="lazy" decoding="async">
+          <img class="gameplay-player gameplay-player-orange" src="assets/player-orange-site-grain.webp" alt="" loading="lazy" decoding="async">
+          <div class="stage-copy" aria-live="polite"><span id="play-kicker">MOVE / CONTROL THE LANE</span><strong id="play-title">Find your line.</strong><p id="play-description">Choose a route through the arena and arrive with momentum.</p></div>
+        </div>
+        <div class="play-sequence" aria-label="Explore the match sequence">
+          <button class="play-step active" type="button" data-play="line" data-title="Find your line." data-kicker="MOVE / CONTROL THE LANE" data-description="Choose a route through the arena and arrive with momentum." aria-pressed="true">
+            <span class="play-step-index">01 <i></i> MOVE</span><strong>Claim a route</strong><span>Push away from a surface and take space before the other team closes it.</span>
+          </button>
+          <button class="play-step" type="button" data-play="angle" data-title="Change the angle." data-kicker="READ / USE THE DEPTH" data-description="Use the arena's height and open lanes to get around a defender." aria-pressed="false">
+            <span class="play-step-index">02 <i></i> READ</span><strong>Make an opening</strong><span>Shift above or around the play. The third dimension creates a new approach.</span>
+          </button>
+          <button class="play-step" type="button" data-play="finish" data-title="Make the play." data-kicker="THROW / TIME THE RELEASE" data-description="Commit when the lane opens, then reposition with your team." aria-pressed="false">
+            <span class="play-step-index">03 <i></i> THROW</span><strong>Finish together</strong><span>Take the shot when your teammate draws the defense out of position.</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -93,10 +113,9 @@
         <ol class="movement-specs"><li><span>01</span> Independent left and right thrusters</li><li><span>02</span> Grip to engage each arm</li><li><span>03</span> Manage energy and recharge between boosts</li></ol>
       </div>
       <div class="boost-lab" data-boost="ready">
-        <div class="lab-grid" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="lab-topline"><span>FLIGHT CONTROL / 01</span><span class="lab-status"><i></i><b id="boost-status" aria-live="polite">SYSTEM READY</b></span></div>
         <img src="assets/player-blue-site-grain.webp" alt="" class="lab-player" loading="lazy" decoding="async">
-        <div class="boost-vector" aria-hidden="true">↗</div>
+        <div class="boost-trail" aria-hidden="true"><i></i><i></i><i></i></div>
         <button class="boost-button" type="button" aria-pressed="false"><span class="boost-icon">↑</span><span><b>BOOST PREVIEW</b><small>CLICK TO ENGAGE</small></span><span class="boost-key">A</span></button>
         <div class="lab-meter"><div><span>LEFT THRUSTER</span><b id="left-energy">76%</b></div><i><span id="left-meter" style="width:76%"></span></i><div><span>RIGHT THRUSTER</span><b class="orange-text" id="right-energy">42%</b></div><i class="meter-orange"><span id="right-meter" style="width:42%"></span></i></div>
         <div class="lab-caption">PUSH OFF. FIND YOUR LINE. GO.</div>
@@ -137,10 +156,9 @@
     </section>
 
     <section class="community story-scene" id="community" aria-labelledby="community-title" data-chapter="04">
-      <div class="community-art" aria-hidden="true"><img src="assets/player-orange-site-grain.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="community-art" aria-hidden="true"><img class="community-blue" src="assets/player-blue-site-grain.webp" alt="" loading="lazy" decoding="async"><img class="community-orange" src="assets/player-orange-site-grain.webp" alt="" loading="lazy" decoding="async"><span class="community-art-label">BLUE / ORANGE<br>YOUR SIDE IS WAITING</span></div>
       <div class="section-index"><span>04</span><i></i> FIND YOUR TEAM</div>
-      <div class="community-content"><p class="community-pretitle">THE NEXT MATCH STARTS HERE</p><h2 id="community-title">BRING<br>YOUR <em>PEOPLE.</em></h2><p>Follow development, get updates and be part of the Ricochet community.</p><a class="button button-primary" href="https://discord.com/" target="_blank" rel="noreferrer">JOIN THE COMMUNITY <span class="button-arrow">↗</span></a><span class="community-note">COMMUNITY INVITE / UPDATES COMING SOON</span></div>
-        <div class="community-stamp" aria-hidden="true">RICOCHET<br><b>TEAM UP / 04</b></div>
+      <div class="community-content"><p class="community-pretitle">STAY CLOSE TO THE GAME</p><h2 id="community-title">YOUR<br><em>TEAM.</em></h2><p>Get development updates and hear when the next playtest opens.</p><a class="button button-primary" href="mailto:hello@ricochetvr.com?subject=Ricochet%20development%20updates">GET DEVELOPMENT UPDATES <span class="button-arrow">↗</span></a><span class="community-note">SEND US A NOTE / WE’LL KEEP YOU POSTED</span></div>
     </section>
   </main>
 
@@ -148,3 +166,4 @@
   <script src="script.js" defer></script>
 </body>
 </html>
+

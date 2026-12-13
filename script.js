@@ -5,6 +5,32 @@ const journeyLinks = [...document.querySelectorAll('.journey-step')];
 const journeyLabel = document.querySelector('.journey-caption b');
 const progressFill = document.querySelector('.scroll-progress span');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const gameplayRun = document.querySelector('.gameplay-run');
+const playSteps = [...document.querySelectorAll('.play-step')];
+
+function activatePlayStep(step) {
+  if (!step || !gameplayRun) return;
+  gameplayRun.dataset.play = step.dataset.play;
+  document.querySelector('#play-phase').textContent = `PHASE ${step.textContent.trim().slice(0, 2)} / 03`;
+  document.querySelector('#play-kicker').textContent = step.dataset.kicker;
+  document.querySelector('#play-title').textContent = step.dataset.title;
+  document.querySelector('#play-description').textContent = step.dataset.description;
+  playSteps.forEach(item => {
+    const active = item === step;
+    item.classList.toggle('active', active);
+    item.setAttribute('aria-pressed', String(active));
+  });
+}
+
+playSteps.forEach(step => step.addEventListener('click', () => activatePlayStep(step)));
+if (playSteps.length && 'IntersectionObserver' in window) {
+  const playObserver = new IntersectionObserver(entries => {
+    const current = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (current) activatePlayStep(current.target);
+  }, { threshold: [0.15, 0.35], rootMargin: '-34% 0px -34% 0px' });
+  playSteps.forEach(step => playObserver.observe(step));
+}
 
 function closeMenu() {
   nav?.classList.remove('open');
@@ -128,3 +154,4 @@ arenaTabs.forEach((tab, index) => {
     selectArenaTab(arenaTabs[next], true);
   });
 });
+
