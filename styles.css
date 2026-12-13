@@ -639,3 +639,183 @@ button { color: inherit; font: inherit; }
   .play-step, .boost-trail i { transition: none; }
 }
 
+/* The Core: a readable arena moment, built from the in-game player renders. */
+.arena-map {
+  min-height: 440px;
+  isolation: isolate;
+  background: #080e14;
+}
+.arena-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 49% 70%, #214053 0, #13232e 29%, transparent 63%),
+    linear-gradient(180deg, #101b24 0%, #111b22 43%, #0b1117 100%);
+}
+.arena-scene::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #071016aa, transparent 26% 74%, #080e13aa), linear-gradient(0deg, #060a0ef0, transparent 35%);
+}
+.arena-backwall {
+  position: absolute;
+  z-index: 1;
+  inset: -12% 8% 22%;
+  overflow: hidden;
+  border: 1px solid #9bc5d51c;
+  border-bottom-color: #b8d4e024;
+  background: linear-gradient(180deg, #26384436, #0e171f1c 74%);
+  clip-path: polygon(14% 0, 86% 0, 100% 29%, 100% 77%, 50% 100%, 0 77%, 0 29%);
+  box-shadow: inset 0 0 70px #0009;
+}
+.arena-backwall i {
+  position: absolute;
+  top: 7%;
+  bottom: 8%;
+  width: 1px;
+  background: linear-gradient(transparent, #bdd5e01c 16% 80%, transparent);
+}
+.arena-backwall i:nth-child(1) { left: 25%; }
+.arena-backwall i:nth-child(2) { left: 50%; }
+.arena-backwall i:nth-child(3) { right: 25%; }
+.arena-light {
+  position: absolute;
+  top: 42%;
+  width: 21%;
+  height: 2px;
+  opacity: .8;
+  box-shadow: 0 0 18px currentColor;
+}
+.light-blue { left: 0; color: #55caff; background: currentColor; }
+.light-orange { right: 0; color: #ff9457; background: currentColor; }
+.arena-floor {
+  position: absolute;
+  z-index: 1;
+  left: -18%;
+  right: -18%;
+  bottom: -52%;
+  height: 94%;
+  transform: perspective(420px) rotateX(59deg);
+  transform-origin: 50% 0;
+  border: 1px solid #c7e0e524;
+  background:
+    linear-gradient(90deg, transparent 49.8%, #b8d4e01c 50%, transparent 50.2%),
+    linear-gradient(#b8d4e014 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 8%, #315467 0, #152630 46%, #0b1116 77%);
+  background-size: 100% 100%, 100% 62px, 100% 100%;
+  box-shadow: 0 -12px 55px #61c8f014;
+}
+.arena-floor::after {
+  content: "";
+  position: absolute;
+  inset: 12% 26%;
+  border: 1px solid #75c8ed39;
+  border-radius: 50%;
+}
+.floor-mark {
+  position: absolute;
+  top: 7%;
+  width: 12%;
+  height: 2px;
+}
+.mark-blue { left: 22%; background: #59caff; box-shadow: 0 0 14px #59caff; }
+.mark-orange { right: 22%; background: #ff9858; box-shadow: 0 0 14px #ff9858; }
+.arena-lane {
+  position: absolute;
+  z-index: 2;
+  height: 1px;
+  opacity: .16;
+  background: linear-gradient(90deg, transparent, #7ed7ff, #7ed7ff, transparent);
+  transform-origin: center;
+  transition: opacity .35s ease, height .35s ease, filter .35s ease;
+}
+.lane-high { width: 73%; left: 13%; top: 43%; transform: rotate(-8deg); }
+.lane-low { width: 67%; left: 17%; top: 62%; transform: rotate(7deg); }
+.arena-map[data-view="routes"] .arena-lane { height: 2px; opacity: .72; filter: drop-shadow(0 0 5px #61caff); }
+.arena-map[data-view="sightlines"] .arena-lane { height: 2px; opacity: .72; background: linear-gradient(90deg, transparent, #eaf9ff, #eaf9ff, transparent); }
+.arena-cover {
+  position: absolute;
+  z-index: 3;
+  left: 47%;
+  top: 38%;
+  width: 9%;
+  height: 24%;
+  transform: skewY(-12deg) rotate(-5deg);
+  border: 1px solid #8cdef166;
+  background: linear-gradient(110deg, #234658e8, #9bdcff38 48%, #173141ed);
+  box-shadow: 12px 14px 22px #02070a88, inset 0 0 18px #a6e5ff2b;
+  transition: filter .35s ease, border-color .35s ease, background .35s ease;
+}
+.arena-cover::before, .arena-cover::after {
+  content: "";
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  height: 1px;
+  background: #a1e5ff57;
+}
+.arena-cover::before { top: 18%; }
+.arena-cover::after { bottom: 18%; }
+.arena-cover span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c6f0ff;
+  box-shadow: 0 0 14px 4px #5ccaff;
+}
+.arena-map[data-view="cover"] .arena-cover {
+  border-color: #b9eaff;
+  background: linear-gradient(110deg, #28556a, #b8eaff77 48%, #1a3847);
+  filter: drop-shadow(0 0 14px #69ceff8c);
+}
+.arena-player {
+  position: absolute;
+  z-index: 4;
+  bottom: 2%;
+  width: 54%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 17px 22px #0008);
+  animation: core-drift 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+.arena-player-blue { left: 1%; }
+.arena-player-orange { right: 0; animation-delay: -3.4s; }
+@keyframes core-drift { 0%,100% { transform: translate3d(0, 0, 0) rotate(-1deg); } 50% { transform: translate3d(0, -9px, 0) rotate(1deg); } }
+.arena-callout, .arena-scene-caption, .arena-focus-label {
+  position: absolute;
+  z-index: 5;
+  color: #d9e5e9;
+  font: 700 8px var(--mono);
+  letter-spacing: 1.15px;
+  text-shadow: 0 1px 8px #000;
+}
+.arena-callout { top: 17%; }
+.callout-blue { left: 9%; color: #83d8ff; }
+.callout-orange { right: 9%; color: #ffb17c; }
+.arena-scene-caption { left: 17px; top: 16px; display: flex; align-items: center; gap: 9px; color: #a9b9c1; }
+.arena-scene-caption i { width: 20px; height: 1px; background: #63cfff; }
+.arena-focus-label { left: 50%; bottom: 16%; transform: translateX(-50%); color: #e0f3fb; font-size: 7px; }
+.arena-focus-label i { display: inline-block; width: 4px; height: 4px; margin: 0 0 1px 5px; border-radius: 50%; background: #76d7ff; box-shadow: 0 0 8px #76d7ff; }
+@media (max-width: 760px) {
+  .arena-map { min-height: clamp(265px, 74vw, 350px); }
+  .arena-player { width: 65%; height: 73%; bottom: 5%; }
+  .arena-player-blue { left: -8%; }
+  .arena-player-orange { right: -8%; }
+  .arena-backwall { inset: -5% 2% 21%; }
+  .arena-callout { top: 14%; font-size: 6px; letter-spacing: .7px; }
+  .arena-scene-caption { top: 11px; left: 11px; font-size: 6px; }
+  .arena-focus-label { bottom: 15%; font-size: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arena-player { animation: none; will-change: auto; }
+  .arena-lane, .arena-cover { transition: none; }
+}
+
