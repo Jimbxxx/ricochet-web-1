@@ -549,7 +549,7 @@ button { color: inherit; font: inherit; }
 .play-sequence { display: flex; flex-direction: column; }
 .play-step {
   display: flex;
-  min-height: 40vh;
+  min-height: 78vh;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
@@ -606,7 +606,7 @@ button { color: inherit; font: inherit; }
   .ticker-track i { display: none; }
   .gameplay-run { grid-template-columns: minmax(0, 1fr) minmax(240px, .82fr); gap: 30px; }
   .gameplay-stage { min-height: 450px; }
-  .play-step { min-height: 34vh; }
+  .play-step { min-height: 64vh; }
 }
 @media (max-width: 760px) {
   .ticker { padding: 18px 7%; }
