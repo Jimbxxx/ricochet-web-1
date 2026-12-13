@@ -10,6 +10,7 @@ const playSteps = [...document.querySelectorAll('.play-step')];
 
 function activatePlayStep(step) {
   if (!step || !gameplayRun) return;
+  if (gameplayRun.dataset.play === step.dataset.play && step.classList.contains('active')) return;
   gameplayRun.dataset.play = step.dataset.play;
   document.querySelector('#play-phase').textContent = `PHASE ${step.querySelector('.play-step-index').textContent.trim().slice(0, 2)} / 03`;
   document.querySelector('#play-kicker').textContent = step.dataset.kicker;
@@ -23,13 +24,15 @@ function activatePlayStep(step) {
 }
 
 playSteps.forEach(step => step.addEventListener('click', () => activatePlayStep(step)));
-if (playSteps.length && 'IntersectionObserver' in window) {
-  const playObserver = new IntersectionObserver(entries => {
-    const current = entries.filter(entry => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (current) activatePlayStep(current.target);
-  }, { threshold: [0.1, 0.3], rootMargin: '-25% 0px -25% 0px' });
-  playSteps.forEach(step => playObserver.observe(step));
+function updatePlayStepFromScroll() {
+  if (!gameplayRun || !playSteps.length) return;
+  const focusLine = window.innerHeight * .55;
+  let current = playSteps[0];
+  for (const step of playSteps) {
+    if (step.getBoundingClientRect().top > focusLine) break;
+    current = step;
+  }
+  activatePlayStep(current);
 }
 
 function closeMenu() {
@@ -98,6 +101,7 @@ function updateScrollProgress() {
     const range = document.documentElement.scrollHeight - window.innerHeight;
     const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
     progressFill?.style.setProperty('--progress', progress);
+    updatePlayStepFromScroll();
     progressQueued = false;
   });
 }
