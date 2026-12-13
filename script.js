@@ -11,7 +11,7 @@ const playSteps = [...document.querySelectorAll('.play-step')];
 function activatePlayStep(step) {
   if (!step || !gameplayRun) return;
   gameplayRun.dataset.play = step.dataset.play;
-  document.querySelector('#play-phase').textContent = `PHASE ${step.textContent.trim().slice(0, 2)} / 03`;
+  document.querySelector('#play-phase').textContent = `PHASE ${step.querySelector('.play-step-index').textContent.trim().slice(0, 2)} / 03`;
   document.querySelector('#play-kicker').textContent = step.dataset.kicker;
   document.querySelector('#play-title').textContent = step.dataset.title;
   document.querySelector('#play-description').textContent = step.dataset.description;
@@ -28,7 +28,7 @@ if (playSteps.length && 'IntersectionObserver' in window) {
     const current = entries.filter(entry => entry.isIntersecting)
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (current) activatePlayStep(current.target);
-  }, { threshold: [0.15, 0.35], rootMargin: '-34% 0px -34% 0px' });
+  }, { threshold: [0.1, 0.3], rootMargin: '-25% 0px -25% 0px' });
   playSteps.forEach(step => playObserver.observe(step));
 }
 
