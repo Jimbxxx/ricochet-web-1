@@ -126,21 +126,18 @@
       <div class="section-index"><span>03</span><i></i> THE BATTLEGROUND</div>
       <div class="arena-heading"><h2 id="arena-title">WELCOME TO<br><em>THE CORE.</em></h2><p>A purpose-built zero-gravity arena. Vertical routes, floating cover and open sightlines make every match different.</p></div>
       <div class="arena-layout">
-        <div class="arena-map" id="arena-panel" role="tabpanel" aria-labelledby="arena-tab-routes" tabindex="0" data-view="routes">
-          <svg viewBox="0 0 960 520" role="img" aria-label="Top-down concept map of the Core arena">
-            <defs><pattern id="map-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#a6c6d9" stroke-opacity=".1" stroke-width="1"/></pattern></defs>
-            <rect width="960" height="520" fill="url(#map-grid)"/>
-            <path class="map-outer" d="M195 55h570l140 110v190L765 465H195L55 355V165Z"/>
-            <path class="map-inner" d="M295 115h370l78 62v126l-78 62H295l-78-62V177Z"/>
-            <path class="route route-a" d="M195 260h570M480 55v410M195 120l570 280M765 120 195 400"/>
-            <path class="route route-b" d="M55 260h162m526 0h162M480 55v60m0 310v40"/>
-            <rect class="cover cover-a" x="422" y="193" width="116" height="42" rx="4"/><rect class="cover cover-b" x="422" y="285" width="116" height="42" rx="4"/>
-            <circle class="spawn spawn-blue" cx="138" cy="260" r="21"/><circle class="spawn spawn-orange" cx="822" cy="260" r="21"/>
-            <circle class="map-core" cx="480" cy="260" r="8"/>
-            <g class="map-dots"><circle cx="260" cy="95" r="3"/><circle cx="700" cy="425" r="3"/><circle cx="700" cy="95" r="3"/><circle cx="260" cy="425" r="3"/></g>
-          </svg>
-          <span class="map-label label-north">NORTH RING</span><span class="map-label label-center">CORE / 001</span><span class="map-label label-south">LOWER ROUTE</span>
-          <div class="map-coordinates">FIELD 03 <i></i> 360°</div>
+        <div class="arena-map" id="arena-panel" role="tabpanel" aria-labelledby="arena-tab-routes" aria-label="Core arena match view" tabindex="0" data-view="routes">
+          <div class="arena-scene" aria-hidden="true">
+            <div class="arena-backwall"><i></i><i></i><i></i><span class="arena-light light-blue"></span><span class="arena-light light-orange"></span></div>
+            <div class="arena-floor"><span class="floor-mark mark-blue"></span><span class="floor-mark mark-orange"></span></div>
+            <div class="arena-cover"><span></span></div>
+            <div class="arena-lane lane-high"></div><div class="arena-lane lane-low"></div>
+            <img class="arena-player arena-player-blue" src="assets/player-blue-site-grain.webp" alt="" loading="lazy" decoding="async">
+            <img class="arena-player arena-player-orange" src="assets/player-orange-site-grain.webp" alt="" loading="lazy" decoding="async">
+            <span class="arena-callout callout-blue">BLUE / START</span><span class="arena-callout callout-orange">ORANGE / START</span>
+            <span class="arena-scene-caption">CORE ARENA <i></i> FIELD 03 / 360°</span>
+            <span class="arena-focus-label">CENTER LANE <i></i></span>
+          </div>
         </div>
         <div class="arena-controls">
           <span class="control-label">EXPLORE THE FIELD</span>
